@@ -1,4 +1,6 @@
-/* A very small unit test helper, so the project needs no test library. */
+/*
+* Provides small test macros such as CHECK and RUN. Removes need for outside test library.
+*/
 #ifndef HOTPOTATO_TEST_H
 #define HOTPOTATO_TEST_H
 
