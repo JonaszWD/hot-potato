@@ -1,3 +1,5 @@
+# Lists files Git should skip. Covers build folders, .DS_Store and .vscode/.
+
 build*/
 .DS_Store
 .vscode/

@@ -1,8 +1,10 @@
 /*
- * End to end test: starts the real server and plays a whole game over TCP.
+ * Starts the real server and plays a full game with 40 simulated players.
+ * Checks joining errors, explosions, the winner and a clean shutdown.
  *
  * usage: test_e2e PATH_TO_SERVER
  */
+
 #include "banner.h"
 #include "linebuf.h"
 #include "view.h"

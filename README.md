@@ -1,3 +1,7 @@
+<!--
+Explains how to build and play the game and what its rules are. Also
+documents the threads, source files and display protocol.
+-->
 # Hot Potato
 
 A hot potato game that the whole class plays at the same time. Players join from

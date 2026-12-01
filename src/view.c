@@ -1,3 +1,8 @@
+/*
+ * Builds the display's copy of the game state from server lines. Reports what
+ * to animate and ignores broken lines.
+ */
+
 #include "view.h"
 
 #include <stdio.h>

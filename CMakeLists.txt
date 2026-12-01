@@ -1,3 +1,6 @@
+# Tells CMake how to build the shared core library, server, display and tests.
+# Downloads raylib if it is not installed.
+
 cmake_minimum_required(VERSION 3.16)
 project(hotpotato LANGUAGES C)
 

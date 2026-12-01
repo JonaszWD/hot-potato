@@ -1,3 +1,8 @@
+/*
+ * Draws words as large letters made of '#'. Supports lowercase letters, digits
+ * and '_', up to 12 characters.
+ */
+
 #include "banner.h"
 
 #include <string.h>

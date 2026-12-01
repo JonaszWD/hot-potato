@@ -1,10 +1,11 @@
 /*
- * Projector screen. Connects to the server as a display client and draws the
- * game with raylib.
+ * Connects to the server as a projector client and draws the game with raylib.
+ * Handles animations, fullscreen and reconnecting.
  *
  * usage: hotpotato_display [server] [port] [address shown to players]
  * keys:  F toggles fullscreen, Esc quits
  */
+
 #include "linebuf.h"
 #include "protocol.h"
 #include "view.h"

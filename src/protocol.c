@@ -1,3 +1,8 @@
+/*
+ * Turns game events into readable sentences for players. Produces short
+ * command lines and a full state snapshot for the display.
+ */
+
 #include "protocol.h"
 
 #include <stdarg.h>

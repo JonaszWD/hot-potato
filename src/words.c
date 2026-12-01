@@ -1,3 +1,8 @@
+/*
+ * Holds the list of 57 C-related words players type. Provides the word count
+ * and lookup by index.
+ */
+
 #include "words.h"
 
 static const char *const WORDS[] = {

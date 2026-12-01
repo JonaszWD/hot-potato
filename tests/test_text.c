@@ -1,4 +1,8 @@
-/* Tests for the line buffer, the protocol and the display's view. */
+/*
+ * Tests the line buffer, player messages and banner drawing. Checks that the
+ * display view matches the game and ignores garbage.
+ */
+
 #include "linebuf.h"
 #include "protocol.h"
 #include "view.h"

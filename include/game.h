@@ -1,3 +1,7 @@
+/*
+ * Declares the game data types: players, events, phases and settings. Declares
+ * the functions the server and tests use to drive the game.
+ */
 #ifndef HOTPOTATO_GAME_H
 #define HOTPOTATO_GAME_H
 

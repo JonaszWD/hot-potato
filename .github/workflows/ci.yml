@@ -1,3 +1,6 @@
+# Builds and tests on Ubuntu and macOS on every push and pull request. Also
+# runs memory, undefined-behaviour and thread checks on Linux.
+
 name: CI
 
 on:

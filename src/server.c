@@ -1,5 +1,7 @@
 /*
- * Hot Potato server.
+ * Accepts connections, runs one thread per client plus a timer thread, and
+ * reads operator commands. Protects shared state with one mutex and sends
+ * events to clients.
  *
  * Threads:
  *   main          accepts connections and reads operator commands from stdin
@@ -11,6 +13,7 @@
  * Sends never block: a client that cannot keep up is disconnected instead, so a
  * slow laptop cannot freeze the game.
  */
+
 #include "game.h"
 #include "linebuf.h"
 #include "protocol.h"

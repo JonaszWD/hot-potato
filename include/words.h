@@ -1,6 +1,6 @@
 /*
- * The C words players have to type. Only characters that banner.h can draw,
- * and at most BANNER_MAX_LETTERS of them.
+ * Declares access to the word list. Notes that words must be drawable and fit
+ * the letter limit.
  */
 #ifndef HOTPOTATO_WORDS_H
 #define HOTPOTATO_WORDS_H

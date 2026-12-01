@@ -1,7 +1,12 @@
+/*
+ * Collects incoming bytes until a full line has arrived. Handles backspace and
+ * telnet bytes, and discards overlong lines.
+ */
+
 #include "linebuf.h"
 
 #define TELNET_IAC 255
-#define TELNET_FIRST_OPTION_COMMAND 251 /* WILL, WONT, DO, DONT */
+#define TELNET_FIRST_OPTION_COMMAND 251 
 
 bool linebuf_push(LineBuffer *buffer, unsigned char byte)
 {

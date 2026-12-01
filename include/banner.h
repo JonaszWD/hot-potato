@@ -1,3 +1,6 @@
+/*
+ * Defines the large-letter size limits. Declares the word drawing function.
+ */
 #ifndef HOTPOTATO_BANNER_H
 #define HOTPOTATO_BANNER_H
 

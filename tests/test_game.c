@@ -1,3 +1,8 @@
+/*
+ * Unit tests for the game rules. Uses predictable random numbers for
+ * repeatable results.
+ */
+
 #include "banner.h"
 #include "game.h"
 #include "words.h"

@@ -1,7 +1,7 @@
 /*
- * Declares message-formatting functions. Defines default port, buffer sizes and display greeting.
+ * Declares the message-formatting functions. Defines the default port, buffer
+ * sizes and display greeting.
  */
-
 #ifndef HOTPOTATO_PROTOCOL_H
 #define HOTPOTATO_PROTOCOL_H
 

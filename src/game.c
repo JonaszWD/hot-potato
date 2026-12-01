@@ -1,3 +1,8 @@
+/*
+ * Implements the game rules: joining, passing the bomb, explosions and the
+ * winner. Uses no sockets, threads or clock, so it is easy to test.
+ */
+
 #include "game.h"
 
 #include "words.h"

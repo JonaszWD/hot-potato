@@ -1,5 +1,6 @@
 /*
- * Declares access to word list. Notes words must be drawable and fit letter limit.
+ * Defines the display's game state and animation event types. Declares
+ * functions to reset and update it.
  */
 #ifndef HOTPOTATO_VIEW_H
 #define HOTPOTATO_VIEW_H
