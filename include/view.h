@@ -1,6 +1,5 @@
 /*
- * What the display knows about the game, built from the lines the server sends.
- * No drawing and no sockets here, so it can be unit tested.
+ * Declares access to word list. Notes words must be drawable and fit letter limit.
  */
 #ifndef HOTPOTATO_VIEW_H
 #define HOTPOTATO_VIEW_H
@@ -8,12 +7,12 @@
 #include "game.h"
 
 typedef enum {
-    VIEW_IGNORED, /* unknown or broken line */
+    VIEW_IGNORED, 
     VIEW_CHANGED,
-    VIEW_PASSED, /* from -> to */
-    VIEW_WRONG,  /* from */
-    VIEW_BOOM,   /* from */
-    VIEW_WIN     /* from */
+    VIEW_PASSED,
+    VIEW_WRONG,  
+    VIEW_BOOM,   
+    VIEW_WIN    
 } ViewEventType;
 
 typedef struct {
@@ -24,7 +23,7 @@ typedef struct {
 
 typedef struct {
     Player players[GAME_MAX_PLAYERS];
-    bool running; /* a game is in progress */
+    bool running; 
     int round;
     int holder;
     int winner;
