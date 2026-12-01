@@ -1,12 +1,3 @@
-/*
- * Hot Potato game rules.
- *
- * This module is pure logic: no sockets, no threads and no clock. Every call
- * changes the Game and appends the things that happened to an EventList. The
- * caller delivers the events and runs the timer the game asks for.
- *
- * The functions are not thread safe. The server calls them with its mutex held.
- */
 #ifndef HOTPOTATO_GAME_H
 #define HOTPOTATO_GAME_H
 
@@ -19,13 +10,13 @@
 #define GAME_NOBODY (-1)
 
 typedef enum {
-    PHASE_LOBBY, /* waiting for the operator to start a game */
-    PHASE_ROUND, /* somebody holds the bomb and the fuse is burning */
-    PHASE_PAUSE  /* short break between an explosion and the next round */
+    PHASE_LOBBY, /* waiting for game start */
+    PHASE_ROUND, /* holding the bomb */
+    PHASE_PAUSE  /* break */
 } GamePhase;
 
 typedef enum {
-    STATUS_WAITING, /* joined, not part of the current game */
+    STATUS_WAITING, /* Players status: STATUS_WAITING -> wating for a next round (e.g. joined during the game */
     STATUS_ALIVE,
     STATUS_OUT
 } PlayerStatus;
@@ -41,11 +32,11 @@ typedef enum {
     EV_LEFT,        /* player, count = players connected */
     EV_GAME_START,  /* count = players taking part */
     EV_ROUND_START, /* round, count = players still alive */
-    EV_BOMB,        /* player now holds the bomb, word to type */
-    EV_PASSED,      /* player passed to other (EV_BOMB follows) */
-    EV_WRONG,       /* player typed the wrong thing, word is the new one */
+    EV_BOMB,        /* player holds the bomb */
+    EV_PASSED,      /* player passed to other */
+    EV_WRONG,       /* player typed the wrong thing */
     EV_NOT_HOLDER,  /* player typed something without having the bomb */
-    EV_BOOM,        /* the bomb exploded on player, count = players alive */
+    EV_BOOM,        /* bomb exploded on player */
     EV_WINNER       /* player won the game */
 } EventType;
 
@@ -53,8 +44,8 @@ typedef struct {
     EventType type;
     int player;
     int other;
-    char name[GAME_MAX_NAME + 1];       /* name of player */
-    char other_name[GAME_MAX_NAME + 1]; /* name of other */
+    char name[GAME_MAX_NAME + 1];
+    char other_name[GAME_MAX_NAME + 1]; 
     const char *word;
     PlayerStatus status;
     int round;
@@ -66,7 +57,6 @@ typedef struct {
     int count;
 } EventList;
 
-/* Returns a random 32-bit number. Tests pass in a predictable one. */
 typedef uint32_t (*GameRandom)(void *context);
 
 typedef struct {
@@ -80,18 +70,12 @@ typedef struct {
     GameRandom random;
     void *random_context;
 
-    Player players[GAME_MAX_PLAYERS]; /* the index is the player id */
+    Player players[GAME_MAX_PLAYERS]; 
     GamePhase phase;
     int round;
     int holder;
     const char *word;
-
-    /*
-     * Timer request. Whenever timer_id changes, the caller has to (re)start a
-     * timer of timer_ms milliseconds and call game_timer_expired() with that id
-     * when it runs out. timer_ms == 0 means that no timer is needed.
-     */
-    unsigned timer_id;
+    unsigned timer_id; 
     int timer_ms;
 } Game;
 
@@ -99,7 +83,7 @@ typedef enum {
     GAME_ERR_BAD_NAME = -1,
     GAME_ERR_NAME_TAKEN = -2,
     GAME_ERR_FULL = -3,
-    GAME_ERR_RUNNING = -4 /* nobody can join during a game */
+    GAME_ERR_RUNNING = -4 
 } GameJoinError;
 
 typedef enum {
@@ -110,20 +94,16 @@ typedef enum {
 
 void game_init(Game *game, GameConfig config, GameRandom random, void *context);
 
-/* 1-15 letters, digits, '_' or '-'. "DISPLAY" is reserved. */
 bool game_valid_name(const char *name);
 
-/* Returns the new player id, or a negative GameJoinError. */
 int game_add_player(Game *game, const char *name, EventList *out);
 
 void game_remove_player(Game *game, int id, EventList *out);
 
 GameStartResult game_start(Game *game, EventList *out);
 
-/* A line typed by a player. */
 void game_input(Game *game, int id, const char *line, EventList *out);
 
-/* Ignored if timer_id is not the current timer any more. */
 void game_timer_expired(Game *game, unsigned timer_id, EventList *out);
 
 int game_player_count(const Game *game);
